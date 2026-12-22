@@ -19,6 +19,7 @@
 
     {%- render 'meta-tags' -%}
     {%- render 'stylesheets' -%}
+    {{ 'wishlist.css' | asset_url | stylesheet_tag }}
     {%- render 'card-hover-effect-styles' -%}
     {%- render 'scripts' -%}
     {%- render 'theme-styles-variables' -%}
@@ -166,5 +167,6 @@
     {% if settings.product_compare_toggle %}
       {% section 'bliss-compare-bar' %}
     {% endif %}
+    {% render 'wishlist-script' %}
   </body>
 </html>

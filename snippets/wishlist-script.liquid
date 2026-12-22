@@ -1,0 +1,28 @@
+{%- doc -%}
+  Loads the wishlist script on every page: heart buttons, the header count, and the wishlist page.
+  The endpoint is the Wishlist app's storefront function, reached through the store's app proxy.
+{%- enddoc -%}
+
+<script>
+  window.WishlistConfig = {
+    endpoint: '/a/shl/wishlist/api/wishlist',
+    signedIn: {% if customer %}true{% else %}false{% endif %},
+    customerId: {{ customer.id | json }},
+    root: {{ routes.root_url | json }},
+    currency: {{ cart.currency.iso_code | json }},
+    locale: {{ request.locale.iso_code | json }},
+    strings: {
+      header_label: {{ 'wishlist.header_label' | t | json }},
+      saved: {{ 'wishlist.saved' | t | json }},
+      saved_guest: {{ 'wishlist.saved_guest' | t | json }},
+      removed: {{ 'wishlist.removed' | t | json }},
+      error: {{ 'wishlist.error' | t | json }},
+      busy: {{ 'wishlist.busy' | t | json }},
+      remove: {{ 'wishlist.remove' | t | json }},
+      remove_label: {{ 'wishlist.remove_label' | t: title: '__TITLE__' | json }},
+      sold_out: {{ 'wishlist.sold_out' | t | json }},
+      on_sale: {{ 'wishlist.on_sale' | t | json }}
+    }
+  };
+</script>
+<script src="{{ 'wishlist.js' | asset_url }}" defer></script>

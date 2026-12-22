@@ -302,6 +302,18 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "wishlist_button": {
+              "type": "wishlist-button",
+              "settings": {
+                "style": "full",
+                "show_label": true,
+                "label_add": "Add to wishlist",
+                "label_saved": "Saved to wishlist",
+                "padding-block-start": 0,
+                "padding-block-end": 0
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -309,6 +321,7 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
+            "wishlist_button",
             "text_aEtTtq"
           ]
         }

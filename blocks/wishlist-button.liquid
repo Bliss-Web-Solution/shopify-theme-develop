@@ -1,0 +1,123 @@
+{%- doc -%}
+  Heart button that saves the product to the shopper's wishlist.
+  Guests save on their device; signed-in customers save to their account.
+{%- enddoc -%}
+
+{%- liquid
+  assign product_resource = closest.product
+  assign show_label = block.settings.show_label
+  if block.settings.style == 'icon'
+    assign show_label = false
+  endif
+-%}
+
+{%- if product_resource != blank -%}
+  <div
+    class="wishlist-button-block spacing-style"
+    style="{% render 'spacing-style', settings: block.settings %}"
+    data-wishlist-block
+    {{ block.shopify_attributes }}
+  >
+    <button
+      type="button"
+      class="button-secondary wishlist-button wishlist-button--{{ block.settings.style }}"
+      data-wishlist-toggle
+      data-product-id="{{ product_resource.id }}"
+      data-product-handle="{{ product_resource.handle | escape }}"
+      aria-pressed="false"
+      {% unless show_label %}
+        aria-label="{{ 'wishlist.add_label' | t: title: product_resource.title | escape }}"
+      {% endunless %}
+    >
+      <svg
+        class="wishlist-button__icon"
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+      >
+        <path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.5 3.2 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z" />
+      </svg>
+      {%- if show_label -%}
+        <span class="wishlist-button__label wishlist-button__label--add">{{ block.settings.label_add | escape }}</span>
+        <span class="wishlist-button__label wishlist-button__label--saved">{{ block.settings.label_saved | escape }}</span>
+      {%- endif -%}
+    </button>
+    <p class="wishlist-button__status" role="status" data-wishlist-status></p>
+  </div>
+{%- endif -%}
+
+
+{% schema %}
+{
+  "name": "Wishlist button",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "full", "label": "Full width" },
+        { "value": "inline", "label": "Fit to text" },
+        { "value": "icon", "label": "Heart only" }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_label",
+      "label": "Show text",
+      "default": true,
+      "visible_if": "{{ block.settings.style != 'icon' }}"
+    },
+    {
+      "type": "text",
+      "id": "label_add",
+      "label": "Text before saving",
+      "default": "Add to wishlist"
+    },
+    {
+      "type": "text",
+      "id": "label_saved",
+      "label": "Text once saved",
+      "default": "Saved to wishlist"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wishlist button",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

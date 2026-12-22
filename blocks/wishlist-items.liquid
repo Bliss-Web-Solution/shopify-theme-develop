@@ -1,0 +1,161 @@
+{%- doc -%}
+  The shopper's saved products on the wishlist page. The list is private, so the script reads it
+  (from the device for guests, from the account for signed-in customers) and fills the grid.
+  Until it answers, the grid shows skeleton cards.
+{%- enddoc -%}
+
+<div
+  class="wishlist-items spacing-style"
+  style="{% render 'spacing-style', settings: block.settings %} --wishlist-columns: {{ block.settings.columns }}; --wishlist-columns-mobile: {{ block.settings.columns_mobile }};"
+  data-wishlist-page
+  {{ block.shopify_attributes }}
+>
+  {%- unless customer -%}
+    <p class="wishlist-items__guest">
+      <span>{{ block.settings.guest_note | escape }}</span>
+      <a href="{{ routes.account_login_url }}" class="wishlist-items__sign-in">
+        {{- block.settings.sign_in_label | escape -}}
+      </a>
+    </p>
+  {%- endunless -%}
+
+  <p class="wishlist-items__visually-hidden" role="status" data-wishlist-loading>
+    {{- 'wishlist.loading' | t -}}
+  </p>
+  <p class="wishlist-items__visually-hidden" role="status" data-wishlist-page-status></p>
+
+  <ul class="wishlist-items__grid" aria-busy="true" data-wishlist-grid>
+    {%- for i in (1..4) -%}
+      <li class="wishlist-card wishlist-card--skeleton" aria-hidden="true">
+        <span class="wishlist-card__media"></span>
+        <div class="wishlist-card__info">
+          <span class="wishlist-card__title"><span class="wishlist-skeleton-bar" style="--bar: 10em;"></span></span>
+          <p class="wishlist-card__price"><span class="wishlist-skeleton-bar" style="--bar: 5em;"></span></p>
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+
+  <div class="wishlist-items__empty" data-wishlist-empty hidden>
+    <svg class="wishlist-items__empty-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.7 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.5 3.2 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z" />
+    </svg>
+    <p class="wishlist-items__empty-heading h4">{{ block.settings.empty_heading | escape }}</p>
+    <p class="wishlist-items__empty-text">{{ block.settings.empty_text | escape }}</p>
+    {%- if block.settings.empty_button_label != blank -%}
+      <a class="button" href="{{ block.settings.empty_button_link | default: routes.all_products_collection_url }}">
+        {{- block.settings.empty_button_label | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <p class="wishlist-items__error" data-wishlist-error hidden>{{ 'wishlist.load_error' | t }}</p>
+
+  <noscript>
+    <style>
+      .wishlist-card--skeleton { display: none; }
+    </style>
+  </noscript>
+</div>
+
+
+{% schema %}
+{
+  "name": "Wishlist items",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Signed-out shoppers"
+    },
+    {
+      "type": "text",
+      "id": "guest_note",
+      "label": "Note",
+      "default": "Your wishlist is saved on this device."
+    },
+    {
+      "type": "text",
+      "id": "sign_in_label",
+      "label": "Sign-in link text",
+      "default": "Sign in to keep it on every device"
+    },
+    {
+      "type": "header",
+      "content": "Empty wishlist"
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "Heading",
+      "default": "Nothing saved yet"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Text",
+      "default": "Tap the heart on any board to keep it here for later."
+    },
+    {
+      "type": "text",
+      "id": "empty_button_label",
+      "label": "Button text",
+      "default": "Shop all boards"
+    },
+    {
+      "type": "url",
+      "id": "empty_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wishlist items",
+      "category": "Wishlist"
+    }
+  ]
+}
+{% endschema %}
